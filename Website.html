@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Google Form - Swamp Edition</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #eef2e6 0%, #dfe6d2 100%);
+      color: #2c3814;
+      padding: 40px 20px;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    form {
+      background: #ffffff;
+      padding: 30px;
+      width: 100%;
+      max-width: 500px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(74, 93, 38, 0.12);
+      border: 1px solid #dfe6d2;
+    }
+
+    h2 {
+      margin-top: 0;
+      margin-bottom: 20px;
+      color: #4a5d26;
+      font-size: 1.6rem;
+      border-bottom: 2px solid #eef2e6;
+      padding-bottom: 10px;
+    }
+
+    label {
+      display: block;
+      margin-top: 18px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #38471c;
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      margin-top: 6px;
+      border-radius: 6px;
+      border: 1px solid #ced4da;
+      box-sizing: border-box;
+      font-size: 0.95rem;
+      background-color: #fcfdfb;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #4a5d26;
+      box-shadow: 0 0 0 3px rgba(74, 93, 38, 0.15);
+      background-color: #ffffff;
+    }
+
+    fieldset {
+      margin-top: 22px;
+      padding: 15px 18px;
+      border-radius: 8px;
+      border: 1px solid #dfe6d2;
+      background-color: #f9fbf7;
+    }
+
+    legend {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #4a5d26;
+      padding: 0 8px;
+    }
+
+    fieldset label {
+      display: flex;
+      align-items: center;
+      margin-top: 10px;
+      font-weight: normal;
+      cursor: pointer;
+    }
+
+    fieldset label:first-of-type {
+      margin-top: 5px;
+    }
+
+    input[type="radio"] {
+      margin-right: 10px;
+      accent-color: #4a5d26; /* Colors the radio button Shrek green */
+      transform: scale(1.1);
+    }
+
+    button {
+      width: 100%;
+      margin-top: 25px;
+      padding: 12px;
+      background: #4a5d26; /* Classic Shrek Green */
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+      box-shadow: 0 4px 12px rgba(74, 93, 38, 0.2);
+    }
+
+    button:hover {
+      background: #38471c; /* Darker swamp green */
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body>
+
+<form id="googleForm">
+  <h2>Swamp Registry</h2>
+
+  <label for="name">Name</label>
+  <input type="text" name="name" id="name" required placeholder="Enter your full name">
+
+  <label for="gender">Gender</label>
+  <select name="gender" id="gender">
+    <option value="Male">Male</option>
+    <option value="Female">Female</option>
+    <option value="Other">Other</option>
+  </select>
+
+  <fieldset>
+    <legend>Age Group</legend>
+    <label><input type="radio" name="ageGroup" value="Under 18" checked> Under 18</label>
+    <label><input type="radio" name="ageGroup" value="18-30"> 18-30</label>
+    <label><input type="radio" name="ageGroup" value="31-50"> 31-50</label>
+    <label><input type="radio" name="ageGroup" value="51+"> 51+</label>
+  </fieldset>
+
+  <label for="comments">Comments</label>
+  <textarea name="comments" id="comments" rows="4" placeholder="Leave your fairy-tale notes here..."></textarea>
+
+  <button type="submit">Submit Form</button>
+</form>
+
+<script>
+  const scriptURL = 'https://script.google.com/macros/s/AKfycbwwhrUDF3WAuVhAfbD-Yj1IBBr5OyGx0tLbYFqj8DBrpDSeB-sH5znXFwIQ9ByWKsg7dw/exec';
+  const form = document.getElementById('googleForm');
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    
+    // Convert form data to standard URL encoded payload for cleaner App Script parsing
+    const formData = new URLSearchParams(new FormData(form)).toString();
+
+    fetch(scriptURL, { 
+      method: 'POST', 
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: formData
+    })
+    .then(response => {
+      alert("Form submitted successfully! Data sent to the swamp spreadsheet.");
+      form.reset();
+    })
+    .catch(error => alert('Error submitting form: ' + error.message));
+  });
+</script>
+
+</body>
+</html>
